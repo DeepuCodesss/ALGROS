@@ -5,8 +5,10 @@ import Work from "./pages/Work";
 import Services from "./pages/Services";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Demo from "./pages/Demo";
 
 export const router = createBrowserRouter([
+  { path: "/demo", Component: Demo },
   {
     path: "/",
     Component: Layout,
