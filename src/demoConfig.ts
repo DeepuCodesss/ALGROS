@@ -1,13 +1,13 @@
 export const cafe = {
   name: "BREW & BLOOM",
-  tagline: "A little pause. A lot of soul.",
+  tagline: "Coffee first. Plans can wait.",
   category: "SPECIALTY CAFÉ · ALL DAY KITCHEN",
   city: "Mathura, Uttar Pradesh",
   address: "Civil Lines, Mathura, Uttar Pradesh",
   phone: "+91 98765 43210",
   whatsapp: "919876543210",
   hours: "8:00 AM – 11:00 PM",
-  reviewUrl: "#reviews",
+  reviewUrl: "https://www.google.com/maps/search/?api=1&query=Brew%20%26%20Bloom%20Mathura%20reviews",
   website: "https://algros.in",
   cover: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85",
   socials: [
