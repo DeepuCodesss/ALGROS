@@ -2,6 +2,7 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import { mkdir, writeFile } from 'node:fs/promises'
 
 import siteConfiguration from './.figma/make/site.json'
 
@@ -20,6 +21,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      demoStaticRoute(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
@@ -45,6 +47,22 @@ export default defineConfig(({ mode }) => {
     },
   }
 })
+
+/** Emits a directory entry for /demo so static hosts can serve the SPA route directly. */
+function demoStaticRoute(): Plugin {
+  return {
+    name: 'demo-static-route',
+    async writeBundle(outputOptions, bundle) {
+      const index = bundle['index.html']
+      if (!index || index.type !== 'asset') return
+
+      const outDir = outputOptions.dir ?? path.resolve(process.cwd(), 'dist')
+      const demoDir = path.join(outDir, 'demo')
+      await mkdir(demoDir, { recursive: true })
+      await writeFile(path.join(demoDir, 'index.html'), index.source)
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string
