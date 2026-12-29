@@ -50,17 +50,18 @@ function Modal({ title, onClose, children, className = "" }: { title: string; on
   return <div className="demo-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><section ref={dialogRef} className={`demo-modal ${className}`} role="dialog" aria-modal="true" aria-labelledby="demo-modal-title"><header><div><span>ALGROS · LIVE DEMO</span><h2 id="demo-modal-title">{title}</h2></div><button ref={closeRef} className="demo-modal-close" onClick={onClose} aria-label="Close dialog">×</button></header>{children}</section></div>;
 }
 
-function UploadZone({ label, value, onFile, onRemove }: { label: string; value: string | null; onFile: (file: File) => void; onRemove: () => void }) {
+function UploadZone({ kind, label, value, error, onFile, onRemove }: { kind: "logo" | "photo"; label: string; value: string | null; error: string; onFile: (file: File) => void; onRemove: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const name = label.replace(/^Add /, "");
   const take = (file?: File) => { if (file) onFile(file); };
   return <div className="demo-upload-wrap">
-    <input ref={inputRef} className="demo-file-input" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => { take(event.target.files?.[0]); event.target.value = ""; }} aria-label={label} tabIndex={-1}/>
-    <button className={"demo-upload " + (dragging ? "is-dragging " : "") + (value ? "has-image" : "")} type="button" aria-label={value ? "Replace " + label.toLowerCase() : label} onClick={() => inputRef.current?.click()} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); take(event.dataTransfer.files[0]); }}>
+    <input ref={inputRef} className="demo-file-input" type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => { take(event.target.files?.[0]); event.target.value = ""; }} aria-label={value ? `Replace ${name}` : label} aria-invalid={Boolean(error)} aria-describedby={error ? `demo-upload-error-${kind}` : undefined} tabIndex={-1}/>
+    <button className={"demo-upload " + (dragging ? "is-dragging " : "") + (value ? "has-image" : "")} type="button" aria-label={value ? `Replace ${name}` : label} aria-invalid={Boolean(error)} aria-describedby={error ? `demo-upload-error-${kind}` : undefined} onClick={() => inputRef.current?.click()} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); take(event.dataTransfer.files[0]); }}>
       {value ? <img src={value} alt=""/> : <span className="demo-upload-plus">+</span>}
-      <span>{value ? "Replace " + label.toLowerCase() : label}</span>
+      <span>{value ? `Replace ${name}` : label}</span>
     </button>
-    {value && <button type="button" className="demo-remove-upload" aria-label={"Remove " + label.toLowerCase()} onClick={onRemove}>Remove</button>}
+    {value && <button type="button" className="demo-remove-upload" aria-label={`Remove ${name}`} onClick={onRemove}>Remove {name}</button>}
   </div>;
 }
 
@@ -70,9 +71,9 @@ function PresetTabs({ type, onSelect }: { type: DemoType; onSelect: (type: DemoT
   return <div className="demo-tabs" role="tablist" aria-label="Choose a business type" ref={rowRef}>{demoTypes.map((value, index) => <button key={value} role="tab" id={`demo-tab-${value}`} aria-controls="demo-preset-panel" aria-selected={type === value} tabIndex={type === value ? 0 : -1} onClick={() => onSelect(value)} onKeyDown={(event) => { if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return; event.preventDefault(); const next = event.key === "Home" ? demoTypes[0] : event.key === "End" ? demoTypes[demoTypes.length - 1] : nextDemoType(demoTypes[index], event.key === "ArrowRight" ? 1 : -1); onSelect(next); document.getElementById(`demo-tab-${next}`)?.focus(); }}>{demoPresets[value].label}</button>)}</div>;
 }
 
-function DemoEditor({ preset, style, radius, color, name, logoUrl, photoUrl, fileError, onStyle, onRadius, onColor, onName, onLogoFile, onPhotoFile, onRemoveLogo, onRemovePhoto, onGetYours, onDone }: {
+function DemoEditor({ preset, style, radius, color, name, logoUrl, photoUrl, fileError, fileErrorKind, onStyle, onRadius, onColor, onName, onLogoFile, onPhotoFile, onRemoveLogo, onRemovePhoto, onGetYours, onDone }: {
   preset: (typeof demoPresets)[DemoType]; style: ButtonStyle; radius: ButtonRadius; color: string; name: string; logoUrl: string | null; photoUrl: string | null;
-  fileError: string;
+  fileError: string; fileErrorKind: "logo" | "photo" | null;
   onStyle: (value: ButtonStyle) => void; onRadius: (value: ButtonRadius) => void; onColor: (value: string) => void; onName: (value: string) => void;
   onLogoFile: (file: File) => void; onPhotoFile: (file: File) => void; onRemoveLogo: () => void; onRemovePhoto: () => void; onGetYours: () => void; onDone: () => void;
 }) {
@@ -84,7 +85,7 @@ function DemoEditor({ preset, style, radius, color, name, logoUrl, photoUrl, fil
     <div className="demo-editor-copy"><h1>{preset.description}</h1><span className="demo-try-label">TRY IT</span><p>{preset.hint}</p></div>
     <fieldset className="demo-control-group"><legend>BUTTONS</legend><div className="demo-style-options">{styleOptions.map((option) => <button key={option.value} type="button" className={style === option.value ? "selected" : ""} aria-pressed={style === option.value} onClick={() => onStyle(option.value)}>{option.label}</button>)}</div>{style === "brand" && <div className="demo-brand-control"><label htmlFor="demo-brand-colour">Brand colour</label><input id="demo-brand-colour" type="color" value={color} onChange={(event) => onColor(event.target.value.toUpperCase())} aria-label="Choose button brand colour"/><label className="sr-only" htmlFor="demo-brand-hex">Hex colour</label><span>#</span><input id="demo-brand-hex" className={hexError ? "invalid" : ""} value={hexInput} maxLength={6} onChange={(event) => changeHex(event.target.value)} aria-describedby={hexError ? "demo-hex-error" : undefined}/>{hexError && <small id="demo-hex-error" className="demo-inline-error">{hexError}</small>}</div>}</fieldset>
     <fieldset className="demo-control-group"><legend>CORNERS</legend><div className="demo-radius-options">{radiusOptions.map((option) => <button key={option.value} type="button" aria-pressed={radius === option.value} className={`demo-radius-chip demo-radius-${option.value} ${radius === option.value ? "selected" : ""}`} onClick={() => onRadius(option.value)}><span/> {option.label}</button>)}</div></fieldset>
-    <fieldset className="demo-control-group demo-make-yours"><legend>MAKE IT YOURS</legend><div className="demo-upload-row"><UploadZone label="Add logo" value={logoUrl} onFile={onLogoFile} onRemove={onRemoveLogo}/><UploadZone label="Add background photo" value={photoUrl} onFile={onPhotoFile} onRemove={onRemovePhoto}/></div>{fileError && <p className="demo-inline-error" role="alert">{fileError}</p>}<label className="demo-name-label" htmlFor="demo-business-name">Business name</label><input id="demo-business-name" className="demo-name-input" maxLength={60} value={name} onChange={(event) => onName(event.target.value)} placeholder={preset.name}/><div className="demo-editor-foot"><span>Your photos stay on this device.</span><span>{name.length}/60</span></div></fieldset>
+    <fieldset className="demo-control-group demo-make-yours"><legend>MAKE IT YOURS</legend><div className="demo-upload-row"><UploadZone kind="logo" label="Add logo" value={logoUrl} error={fileErrorKind === "logo" ? fileError : ""} onFile={onLogoFile} onRemove={onRemoveLogo}/><UploadZone kind="photo" label="Add background photo" value={photoUrl} error={fileErrorKind === "photo" ? fileError : ""} onFile={onPhotoFile} onRemove={onRemovePhoto}/></div>{fileError && <p id={`demo-upload-error-${fileErrorKind}`} className="demo-inline-error demo-upload-error-row" role="alert">{fileError}</p>}<label className="demo-name-label" htmlFor="demo-business-name">Business name</label><input id="demo-business-name" className="demo-name-input" maxLength={60} value={name} onChange={(event) => onName(event.target.value)} placeholder={preset.name}/><div className="demo-editor-foot"><span>Your photos stay on this device.</span><span>{name.length}/60</span></div></fieldset>
     <a className="demo-enquiry" href={whatsappUrl(`Hi Algros, I tried your ${preset.label} demo. Can we discuss a QR and NFC setup for my business?`)} target="_blank" rel="noreferrer" onClick={onGetYours}>Get this for my business <span>→</span></a>
     <p className="demo-mobile-note">Your edits are a local preview. They are not uploaded or saved.</p>
     <button className="demo-done" onClick={onDone}>Done</button>
@@ -114,6 +115,7 @@ export default function DemoWorkspace() {
   const [qrImage, setQrImage] = useState("");
   const [toast, setToast] = useState("");
   const [fileError, setFileError] = useState("");
+  const [fileErrorKind, setFileErrorKind] = useState<"logo" | "photo" | null>(null);
   const [resetVersion, setResetVersion] = useState(0);
   useEffect(() => {
     if (!customiseOpen) {
@@ -152,12 +154,13 @@ export default function DemoWorkspace() {
     Object.entries(updates).forEach(([key, value]) => value === null ? next.delete(key) : next.set(key, value));
     setSearch(next, { replace });
   }, [search, setSearch]);
-  const selectType = (nextType: DemoType) => { setSearch(ownerSearchForType(search, nextType)); setCustomiseOpen(false); };
+  const selectType = (nextType: DemoType) => { setSearch(ownerSearchForType(search, nextType)); setCustomiseOpen(false); setFileError(""); setFileErrorKind(null); };
   const setStyle = (value: ButtonStyle) => setEdits((old) => ({ ...old, [type]: { ...old[type], style: value } }));
   const setRadius = (value: ButtonRadius) => setEdits((old) => ({ ...old, [type]: { ...old[type], radius: value } }));
   const showToast = (text: string) => { setToast(text); window.setTimeout(() => setToast(""), 2200); };
   const saveFile = async (file: File, kind: "logo" | "photo") => {
     setFileError("");
+    setFileErrorKind(kind);
     const allowed = ["image/png", "image/jpeg", "image/webp"];
     if (!allowed.includes(file.type)) { setFileError("Choose a PNG, JPEG or WebP image."); return; }
     if (file.size > 5 * 1024 * 1024) { setFileError("That image is over 5 MB. Choose a smaller file."); return; }
@@ -167,8 +170,10 @@ export default function DemoWorkspace() {
     if (urls.current[kind]) URL.revokeObjectURL(urls.current[kind]!);
     urls.current[kind] = nextUrl;
     if (kind === "logo") setCustomLogo(nextUrl); else setCustomPhoto(nextUrl);
+    setFileErrorKind(null);
   };
   const removeFile = (kind: "logo" | "photo") => {
+    if (fileErrorKind === kind) { setFileError(""); setFileErrorKind(null); }
     if (urls.current[kind]) URL.revokeObjectURL(urls.current[kind]!);
     urls.current[kind] = null;
     if (kind === "logo") setCustomLogo(null); else setCustomPhoto(null);
@@ -194,7 +199,7 @@ export default function DemoWorkspace() {
     setDisplayName(""); setEdits({});
     setColors(Object.fromEntries(demoTypes.map((value) => [value, demoPresets[value].accent])) as Record<DemoType, string>);
     setGuestStates(createInitialGuestStates());
-    setActivity(0); setCustomiseOpen(false); setFileError("");
+    setActivity(0); setCustomiseOpen(false); setFileError(""); setFileErrorKind(null);
     setResetVersion((version) => version + 1);
     showToast("Demo reset to the selected example");
   };
@@ -203,7 +208,7 @@ export default function DemoWorkspace() {
 
   if (guestMode) return <main className="demo-root demo-guest-only"><GuestProfile preset={preset} type={type} displayName={presenter ? displayName : ""} logoUrl={presenter ? customLogo : null} photoUrl={presenter ? customPhoto : null} style={currentStyle} radius={currentRadius} color={currentColor} state={guestStates[type]} setState={changeGuestState} guestUrl={safeGuestUrl(window.location.origin, window.location.pathname, type, currentStyle, currentRadius, currentColor)} framed={false} onExit={presenter ? exitGuest : undefined} onActivity={() => setActivity((old) => old + 1)}/></main>;
 
-  const editorProps = { preset, style: desktopStyle, radius: desktopRadius, color, name: displayName, logoUrl: customLogo, photoUrl: customPhoto, fileError, onStyle: setStyle, onRadius: setRadius, onColor: (value: string) => setColors((old) => ({ ...old, [type]: value })), onName: setDisplayName, onLogoFile: (file: File) => { void saveFile(file, "logo"); }, onPhotoFile: (file: File) => { void saveFile(file, "photo"); }, onRemoveLogo: () => removeFile("logo"), onRemovePhoto: () => removeFile("photo"), onGetYours: getYours, onDone: () => setCustomiseOpen(false) };
+  const editorProps = { preset, style: desktopStyle, radius: desktopRadius, color, name: displayName, logoUrl: customLogo, photoUrl: customPhoto, fileError, fileErrorKind, onStyle: setStyle, onRadius: setRadius, onColor: (value: string) => setColors((old) => ({ ...old, [type]: value })), onName: setDisplayName, onLogoFile: (file: File) => { void saveFile(file, "logo"); }, onPhotoFile: (file: File) => { void saveFile(file, "photo"); }, onRemoveLogo: () => removeFile("logo"), onRemovePhoto: () => removeFile("photo"), onGetYours: getYours, onDone: () => setCustomiseOpen(false) };
   const editor = <DemoEditor {...editorProps}/>;
   return <main className="demo-root">
     <header className="demo-header"><div className="demo-header-inner"><a className="demo-algros" href="/" aria-label="Algros home"><img src={logo} alt="Algros symbol"/><span>ALGROS</span></a><span className="demo-live-label"><i/> Live demo</span><a className="demo-get-yours" href={whatsappUrl(`Hi Algros, I tried your ${preset.label} demo. Can we discuss a QR and NFC setup for my business?`)} target="_blank" rel="noreferrer">Get yours <b>→</b></a></div></header>
@@ -211,7 +216,6 @@ export default function DemoWorkspace() {
       <div className="demo-workspace-top"><PresetTabs type={type} onSelect={selectType}/><div className="demo-owner-actions"><button onClick={() => setQrOpen(true)}>Show QR</button><button onClick={openGuest}>Guest view <span>↗</span></button><button className="demo-reset" onClick={reset}>Reset demo</button><button onClick={() => void copyLink(ownerUrl, "Owner link copied")}>Copy owner link</button></div></div>
       <div className="demo-layout"><div className={`demo-editor-wrap ${customiseOpen ? "mobile-open" : ""}`} onMouseDown={(event) => { if (event.target === event.currentTarget) setCustomiseOpen(false); }}><div ref={editorSheetRef} className="demo-mobile-sheet" role={customiseOpen ? "dialog" : undefined} aria-modal={customiseOpen || undefined} aria-label="Customize guest page">{editor}</div></div><section className="demo-preview" aria-label={`${preset.label} guest page preview`}><div className="demo-preview-top"><span>LIVE GUEST PAGE</span><span className="demo-preview-dot"/> <span>Updates as you edit</span></div><GuestProfile key={resetVersion} preset={preset} type={type} displayName={displayName} logoUrl={customLogo} photoUrl={customPhoto} style={desktopStyle} radius={desktopRadius} color={color} state={guestStates[type]} setState={changeGuestState} guestUrl={guestUrl} framed onActivity={() => setActivity((old) => old + 1)}/><div className="demo-preview-hint">Try any button <span>·</span> {preset.hint}</div><div className="demo-preview-actions"><button onClick={openGuest}>Guest view <span>↗</span></button><button onClick={() => setQrOpen(true)}>Show QR <span>⌗</span></button></div></section></div>
     </section>
-    {fileError && <div className="demo-toast demo-toast-error" role="alert">{fileError}<button onClick={() => setFileError("")}>×</button></div>}
     {toast && <div className="demo-toast" role="status">{toast}</div>}
     {qrOpen && <Modal title="Try this sample on your phone" onClose={() => setQrOpen(false)} className="demo-qr-modal"><div className="demo-qr-layout"><div className="demo-qr-code">{qrImage ? <img src={qrImage} alt="QR code for the guest sample"/> : <span>Preparing QR…</span>}</div><div className="demo-qr-details"><span className="demo-qr-type">{preset.label} · {preset.name}</span><p>The QR shares this example and its styling. Your name and photos stay on this device.</p><button className="demo-qr-copy" onClick={() => void copyLink(guestUrl, "Guest link copied")}>Copy guest link</button><a className="demo-qr-open" href={guestUrl} target="_blank" rel="noreferrer">Open sample ↗</a></div></div><p className="demo-qr-foot">Sample guest page only. It does not program or write to NFC tags.</p></Modal>}
     <button ref={customiseButtonRef} className="demo-mobile-customise" onClick={() => setCustomiseOpen(true)}>Customise this page <span>⌃</span></button>

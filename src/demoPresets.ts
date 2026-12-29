@@ -61,7 +61,7 @@ const sharedMore: GuestAction[] = [
   { id: "faq", label: "Frequently asked questions", icon: "help" },
 ];
 const restaurantMore = [
-  { id: "events", label: "Private dining", icon: "calendar" },
+  { id: "private-dining", label: "Private dining", icon: "calendar" },
   { id: "gallery", label: "A look around", icon: "image" },
   { id: "directions", label: "Find us", icon: "pin" },
   ...sharedMore,
@@ -80,7 +80,7 @@ export const demoPresets: Record<DemoType, DemoPreset> = {
     description: "A small loyalty card, a changing menu and your café details, ready to share with one tap.",
     hint: "Tap My rewards and add a sample stamp to Brew & Bloom’s card.", guestCopy: "Come in for a coffee. Stay until you’re ready to go.", defaultStyle: "glass", defaultRadius: "rounded",
     actions: [{ id: "menu", label: "Explore menu", icon: "menu" }, { id: "rewards", label: "My rewards", icon: "gift" }, { id: "review", label: "Review on Google", icon: "star" }, { id: "feedback", label: "Private feedback", icon: "message" }],
-    more: [{ id: "offers", label: "Offers & little extras", icon: "tag" }, { id: "reserve", label: "Reserve a table", icon: "calendar" }, { id: "birthday", label: "Birthday enquiries", icon: "gift" }, { id: "gallery", label: "Photo gallery", icon: "image" }, { id: "wifi", label: "Guest Wi-Fi", icon: "wifi" }, { id: "parking", label: "Parking & facilities", icon: "pin" }, { id: "assistant", label: "Ask Brew Assistant", icon: "help" }, { id: "contact", label: "Contact details", icon: "message" }, ...sharedMore], menu: cafeMenu,
+    more: [{ id: "instagram", label: "Instagram", icon: "instagram" }, { id: "offers", label: "Offers & little extras", icon: "tag" }, { id: "reserve", label: "Reserve a table", icon: "calendar" }, { id: "birthday", label: "Birthday enquiries", icon: "gift" }, { id: "gallery", label: "Photo gallery", icon: "image" }, { id: "wifi", label: "Guest Wi-Fi", icon: "wifi" }, { id: "parking", label: "Parking & facilities", icon: "pin" }, { id: "assistant", label: "Ask Brew Assistant", icon: "help" }, { id: "contact", label: "Contact details", icon: "message" }, ...sharedMore], menu: cafeMenu,
   },
   bar: {
     type: "bar", label: "Bar", name: "The Velvet Hour", category: "COCKTAIL BAR · MATHURA", accent: "#9d4552", image: barPhoto, focalPoint: "50% 48%", mark: "monogram",
@@ -107,14 +107,14 @@ export const demoPresets: Record<DemoType, DemoPreset> = {
     type: "charter", label: "Yacht charter", name: "Bluewake", category: "PRIVATE SAILING · GOA", accent: "#6491a2", image: charterPhoto, focalPoint: "50% 46%", mark: "sail",
     description: "Before the lines come off, guests can see the plan, timings and how to reach the crew.",
     hint: "Open Trip details and take a look at the sample departure plan.", guestCopy: "Sea air, open water, and nowhere else to be.", defaultStyle: "outline", defaultRadius: "square",
-    actions: [{ id: "trip", label: "Trip details", icon: "book" }, { id: "crew", label: "Contact crew", icon: "message" }, { id: "review", label: "Review on Google", icon: "star" }, { id: "feedback", label: "Private feedback", icon: "message" }],
-    more: [{ id: "itinerary", label: "Departure itinerary", icon: "calendar" }, { id: "gallery", label: "On the water", icon: "image" }, { id: "directions", label: "Meet the crew", icon: "pin" }, ...sharedMore], menu: [],
+    actions: [{ id: "trip", label: "Trip details", icon: "book" }, { id: "crew-contact", label: "Contact crew", icon: "message" }, { id: "review", label: "Review on Google", icon: "star" }, { id: "feedback", label: "Private feedback", icon: "message" }],
+    more: [{ id: "itinerary", label: "Departure itinerary", icon: "calendar" }, { id: "gallery", label: "On the water", icon: "image" }, { id: "crew", label: "Meet the crew", icon: "pin" }, ...sharedMore], menu: [],
   },
   beach: {
     type: "beach", label: "Beach club", name: "Palm & Tide", category: "BEACH CLUB · GOA", accent: "#d47c68", image: beachPhoto, focalPoint: "52% 52%", mark: "palm",
     description: "Put day passes, cabana enquiries and the day’s details where guests can find them.",
     hint: "Open Day passes, then send a sample cabana enquiry.", guestCopy: "Bare feet, something cold, and a whole afternoon.", defaultStyle: "solid", defaultRadius: "pill",
     actions: [{ id: "passes", label: "Day passes", icon: "ticket" }, { id: "cabana", label: "Reserve a cabana", icon: "calendar" }, { id: "instagram", label: "Instagram", icon: "instagram" }, { id: "feedback", label: "Private feedback", icon: "message" }],
-    more: [{ id: "review", label: "Review on Google", icon: "star" }, { id: "events", label: "What’s on", icon: "calendar" }, { id: "gallery", label: "Photo gallery", icon: "image" }, { id: "hours", label: "Hours & location", icon: "clock" }, ...sharedMore], menu: [],
+    more: [{ id: "review", label: "Review on Google", icon: "star" }, { id: "events", label: "What’s on", icon: "calendar" }, { id: "gallery", label: "Photo gallery", icon: "image" }, ...sharedMore], menu: [],
   },
 };
