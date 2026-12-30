@@ -99,3 +99,17 @@ export function readableButtonForeground(hex: string): "#171719" | "#FFFFFF" {
   const whiteContrast = 1.05 / (luminance + 0.05);
   return blackContrast >= whiteContrast ? "#171719" : "#FFFFFF";
 }
+
+export type AlgrosEnquiryDetails = {
+  businessType: string;
+  businessName?: string;
+  topics: string[];
+  note?: string;
+};
+
+export function buildAlgrosEnquiryDraft({ businessType, businessName, topics, note }: AlgrosEnquiryDetails): string {
+  const namedBusiness = businessName?.trim();
+  const topicLine = topics.length ? `I’d like to discuss: ${topics.join(", ")}.` : "I’d like to discuss a QR and NFC setup.";
+  const noteLine = note?.trim() ? `\n\nA little more about what I need: ${note.trim()}` : "";
+  return `Hi Algros, I tried the ${businessType} demo${namedBusiness ? ` for ${namedBusiness}` : ""}. ${topicLine}${noteLine}`;
+}

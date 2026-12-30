@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canCompleteReview, cartSubtotal, createInitialGuestStates, demoLocationDetails, demoWifiDetails, isButtonRadius, isButtonStyle, isDemoType, nextDemoType, nextRewardStamps, normalizeHexColor, ownerSearchForType, readableButtonForeground, safeGuestUrl, uniqueGuestActions } from "./demoUtils";
+import { buildAlgrosEnquiryDraft, canCompleteReview, cartSubtotal, createInitialGuestStates, demoLocationDetails, demoWifiDetails, isButtonRadius, isButtonStyle, isDemoType, nextDemoType, nextRewardStamps, normalizeHexColor, ownerSearchForType, readableButtonForeground, safeGuestUrl, uniqueGuestActions } from "./demoUtils";
 import { demoPresets, demoTypes } from "./demoPresets";
 
 describe("demo preset navigation", () => {
@@ -85,6 +85,11 @@ describe("seven business action maps and sample data", () => {
 });
 
 describe("sample interaction arithmetic", () => {
+  it("builds an editable Algros enquiry from selected topics without including private fields", () => {
+    expect(buildAlgrosEnquiryDraft({ businessType: "Restaurant", businessName: "Mitti Kitchen", topics: ["QR + NFC setup", "Google review flow"], note: "Please call after 4" })).toBe("Hi Algros, I tried the Restaurant demo for Mitti Kitchen. I’d like to discuss: QR + NFC setup, Google review flow.\n\nA little more about what I need: Please call after 4");
+    expect(buildAlgrosEnquiryDraft({ businessType: "Hotel", topics: [] })).toContain("I’d like to discuss a QR and NFC setup.");
+  });
+
   it("updates the restaurant basket totals and keeps the cafe basket independent", () => {
     const restaurant = demoPresets.restaurant.menu;
     const cart = { "Crisp Papad & Chutneys": 2, "Tandoori Paneer Tikka": 1 };
