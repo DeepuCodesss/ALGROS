@@ -121,3 +121,15 @@
 .demo-whatsapp-open b{margin-left:auto;font-size:15px}
 .demo-whatsapp-note{margin:11px 0 0;color:#8b8990;font-size:9px;line-height:1.45}
 @media(max-width:560px){.demo-whatsapp-body{padding:18px 15px calc(18px + env(safe-area-inset-bottom))}.demo-whatsapp-intro{gap:11px}.demo-whatsapp-intro strong{font-size:14px}.demo-whatsapp-actions{grid-template-columns:1fr}.demo-whatsapp-copy,.demo-whatsapp-open{min-height:50px}.guest-review-content{padding-top:13px}.guest-review-brand-card{margin-bottom:19px;padding:13px}.guest-review-title{font-size:21px}.guest-rating{gap:6px}.guest-rating button{width:45px;height:45px}}
+
+.guest-social-mark{width:20px;height:20px;display:block;flex:none}
+.guest-discount-card{position:relative;overflow:hidden;margin:17px 0 12px;padding:19px;border:1px dashed #c9ad64;border-radius:14px;background:radial-gradient(circle at 100% 0,#f7e7bd 0,transparent 42%),linear-gradient(145deg,#fffdf8,#f5efe2);color:#29251f;text-align:center;box-shadow:0 8px 24px #36260f0c}
+.guest-discount-card::before,.guest-discount-card::after{position:absolute;top:50%;width:19px;height:19px;border:1px solid #ded5c3;border-radius:50%;background:#fbfaf7;content:"";transform:translateY(-50%)}
+.guest-discount-card::before{left:-11px}.guest-discount-card::after{right:-11px}
+.guest-discount-eyebrow{display:block;color:#867044;font-size:8px;font-weight:750;letter-spacing:.17em}
+.guest-discount-card>strong{display:block;margin:5px 0 0;color:#24533e;font-size:62px;line-height:1;letter-spacing:-.075em}
+.guest-discount-card>strong span{font-size:34px;vertical-align:top}
+.guest-discount-card>b{display:block;color:#40392d;font-size:13px}
+.guest-discount-card>p{margin:12px 0;color:#736b5e;font-size:10px}
+.guest-discount-code{padding:10px;border:1px dashed #b6a47d;border-radius:7px;background:#fff;color:#342d20;font-size:15px;font-weight:750;letter-spacing:.16em}
+.guest-discount-card .guest-primary-submit{margin-top:10px}

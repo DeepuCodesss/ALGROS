@@ -66,6 +66,8 @@ describe("seven business action maps and sample data", () => {
     for (const type of demoTypes) {
       const preset = demoPresets[type];
       expect(uniqueGuestActions([...preset.actions, ...preset.more]), type).toBe(true);
+      expect(preset.actions.some((action) => action.id === "discount" && action.label === "Get 10% discount"), type).toBe(true);
+      expect([...preset.actions, ...preset.more].some((action) => action.id === "feedback"), type).toBe(false);
     }
     expect(demoPresets.restaurant.more.find((action) => action.label === "Private dining")?.id).toBe("private-dining");
     expect(demoPresets.charter.more.find((action) => action.label === "Meet the crew")?.id).toBe("crew");
