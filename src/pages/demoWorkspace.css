@@ -84,11 +84,8 @@
 .guest-review-content>.guest-disclaimer{margin-top:12px;color:#898277;font-size:9px;line-height:1.5}
 .guest-review-complete{min-height:440px;padding:30px 20px;background:radial-gradient(circle at 50% 35%,#fff8e7,transparent 47%),#fbfaf7}
 .guest-review-complete>span{display:grid;width:58px;height:58px;place-items:center;border-radius:20px;background:#e5f2e9;color:#246448;font-size:27px}
-.guest-action-review{min-height:58px!important;border-color:#f1cf75!important;background:linear-gradient(115deg,#fffdf8,#fff3d7)!important;color:#352915!important;box-shadow:0 5px 18px #0002,0 0 0 1px #fff8 inset}
-.guest-action-review:hover{border-color:#e6b63f!important;background:linear-gradient(115deg,#fff,#ffedc0)!important}
-.guest-google-g{display:inline-grid;width:24px;height:24px;place-items:center;flex:none;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 47%,#fbbc05 47% 70%,#ea4335 70% 85%,#4285f4 85%);background-clip:text;-webkit-background-clip:text;color:transparent;font-size:21px;font-weight:750}
-.guest-action-review>span{display:flex;flex-direction:column;gap:3px}
-.guest-action-review>span small{color:#74664a;font-size:9px;font-weight:450}
+.guest-google-g{width:24px;height:24px;display:block;flex:none}
+.guest-review-brand-mark>.guest-google-g{width:29px;height:29px}
 .guest-copy-order{width:100%;min-height:46px;margin:7px 0 8px;padding:0 14px;border:0;border-radius:9px;background:#145c45;color:#fff;font-size:12px;font-weight:650;box-shadow:0 5px 15px #0d47351f}
 .guest-copy-order:hover{background:#0c4b37}
 .demo-get-yours{border:0;cursor:pointer}

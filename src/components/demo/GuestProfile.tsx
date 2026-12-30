@@ -54,8 +54,12 @@ function Mark({ preset, name }: { preset: DemoPreset; name: string }) {
   return <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 36V20m0 6c-8 0-12-5-12-12 8 0 12 5 12 12Zm0-5c0-8 5-12 12-12 0 8-4 12-12 12Zm0 8c-7 0-10-3-11-8 7 0 11 3 11 8Zm0-8c0-7 4-10 10-11 0 7-4 11-10 11Z"/></svg>;
 }
 
+function GoogleMark({ className = "" }: { className?: string }) {
+  return <svg className={`guest-google-g ${className}`} viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.53-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.86c2.26-2.08 3.58-5.14 3.58-8.64Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.92l-3.86-3c-1.08.72-2.46 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.09C3.25 21.11 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.25 14.26a7.2 7.2 0 0 1 0-4.52V6.65H1.27a12 12 0 0 0 0 10.7l3.98-3.09Z"/><path fill="#EA4335" d="M12 4.77c1.77 0 3.35.61 4.6 1.8l3.45-3.45C17.95 1.17 15.24 0 12 0 7.31 0 3.25 2.89 1.27 6.65l3.98 3.09C6.2 6.89 8.86 4.77 12 4.77Z"/></svg>;
+}
+
 function Glyph({ name }: { name: string }) {
-  if (name === "google") return <span className="guest-google-g" aria-hidden="true">G</span>;
+  if (name === "google") return <GoogleMark/>;
   const paths: Record<string, string> = { menu: "M4 7h16M4 12h16M4 17h16", star: "m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z", instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5-1h.01", message: "M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z", gift: "M3 10h18v11H3zM2 6h20v4H2zm10 0v15m0-15c-5 0-6-4-3-4s3 4 3 4Zm0 0c5 0 6-4 3-4s-3 4-3 4Z", calendar: "M4 5h16v16H4zM8 3v4m8-4v4M4 10h16", book: "M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4Zm0 14a2 2 0 0 1 2-2h12M9 8h6m-6 4h6", wifi: "M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0m-11 4a5 5 0 0 1 8 0m-4 4h.01", pin: "M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z", share: "M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6", clock: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-16v6l4 2", help: "M9 9a3 3 0 1 1 5 2c-1.5 1-2 1.5-2 3m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z", home: "m3 11 9-8 9 8v10h-6v-6H9v6H3z", image: "M3 4h18v16H3zM8 10h.01M21 15l-5-5L5 20", tag: "m3 12 9-9h8v8l-9 9zM16 7h.01", ticket: "M3 8V5h18v3a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6Zm8-3v2m0 3v2m0 3v2m0 3v1" };
   return <svg className="guest-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name] || paths.menu}/></svg>;
 }
@@ -66,7 +70,7 @@ function ReviewView({ title, provider, onBack }: { title: string; provider: Demo
   const [sent, setSent] = useState(false);
   if (sent) return <div className="guest-form-state guest-review-complete"><span aria-hidden="true">✓</span><h3>Thanks for trying it.</h3><p>Demo only. Nothing was posted.</p><button onClick={onBack}>Back to {title}</button></div>;
   return <div className="guest-panel-content guest-review-content">
-    <div className={`guest-review-brand-card ${provider === "Google" ? "is-google" : "is-airbnb"}`}><div className="guest-review-brand-mark" aria-hidden="true">{provider === "Google" ? <span>G</span> : <span>A</span>}</div><div><strong>{provider} reviews</strong><span>YOUR EXPERIENCE MATTERS</span></div><b className="guest-review-stars">SAMPLE</b></div>
+    <div className={`guest-review-brand-card ${provider === "Google" ? "is-google" : "is-airbnb"}`}><div className="guest-review-brand-mark" aria-hidden="true">{provider === "Google" ? <GoogleMark/> : <span>A</span>}</div><div><strong>{provider} reviews</strong><span>YOUR EXPERIENCE MATTERS</span></div><b className="guest-review-stars">SAMPLE</b></div>
     <p className="guest-review-title">How was your visit to <strong>{title}</strong>?</p>
     <p className="guest-panel-lead">A thoughtful, honest review helps people decide where to go.</p>
     <span className="guest-label">CHOOSE YOUR RATING</span>
@@ -214,7 +218,7 @@ export default function GuestProfile(props: Props) {
   const open = (id: string) => { setScreen(id); setMoreOpen(false); onActivity?.(); };
   const returnHome = () => { setScreen("home"); setMoreOpen(false); };
   const actionClass = `guest-action guest-style-${style} guest-radius-${radius}`;
-  const actionButton = (action: GuestAction, secondary = false) => <button key={`${action.id}-${secondary ? "more" : "main"}`} className={`${actionClass} ${action.id === "review" ? "guest-action-review" : ""}`} style={{ "--guest-accent": color, "--guest-foreground": readableButtonForeground(color) } as React.CSSProperties} onClick={() => open(action.id)}><Glyph name={action.icon}/><span>{action.label.split(preset.name).join(shownName)}{action.id === "review" && <small>Share your experience</small>}</span><b>↗</b></button>;
+  const actionButton = (action: GuestAction, secondary = false) => <button key={`${action.id}-${secondary ? "more" : "main"}`} className={actionClass} style={{ "--guest-accent": color, "--guest-foreground": readableButtonForeground(color) } as React.CSSProperties} onClick={() => open(action.id)}><Glyph name={action.icon}/><span>{action.label.split(preset.name).join(shownName)}</span><b>↗</b></button>;
 
   return <div className={framed ? "phone-frame" : "guest-fullscreen"}>
     {framed && <><span className="phone-side phone-side-left"/><span className="phone-side phone-side-right"/></>}
